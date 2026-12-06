@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Rebecca 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff4d8d;--rose:#ff8fb7;--deep:#2a0a1f;--glow:#ffd1e3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(circle at 20% 20%,#6b1245 0,#2a0a1f 55%,#12040d 100%);}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-40px;animation:rise linear infinite;opacity:.55}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+#app{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:22px 16px 60px;text-align:center}
+#progress{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+#progress span{width:34px;height:6px;border-radius:6px;background:#ffffff30;transition:.4s}
+#progress span.on{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.stage{display:none;animation:in .8s ease}
+.stage.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
+h1{font-family:'Great Vibes',cursive;font-size:3.2rem;color:var(--glow);text-shadow:0 0 18px var(--pink);margin:10px 0}
+h2{font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--glow);margin-bottom:8px}
+p{line-height:1.7;margin:8px 0;font-weight:300}
+.card{background:#ffffff12;border:1px solid #ffffff25;backdrop-filter:blur(10px);border-radius:20px;padding:22px;margin:14px 0;box-shadow:0 10px 40px #0006}
+button,select,textarea{font-family:inherit}
+.btn{background:linear-gradient(135deg,#ff4d8d,#ff7ab0);color:#fff;border:0;padding:13px 28px;border-radius:40px;font-size:1rem;font-weight:600;cursor:pointer;margin:8px 4px;box-shadow:0 6px 22px #ff4d8d66;transition:.25s}
+.btn:hover{transform:translateY(-2px) scale(1.04)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.ghost{background:#ffffff1a;box-shadow:none;border:1px solid #ffffff40}
+#typed{min-height:110px;font-size:1.15rem}
+.cursor{display:inline-block;width:2px;background:#fff;animation:blink 1s infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hud{display:flex;justify-content:space-between;font-weight:600;margin:8px 4px}
+#arena{position:relative;height:380px;border-radius:20px;overflow:hidden;background:#00000040;border:1px dashed #ffffff40;touch-action:manipulation}
+.fall{position:absolute;top:-40px;font-size:34px;cursor:pointer;user-select:none;animation:fall linear forwards}
+@keyframes fall{to{top:400px}}
+.pop{animation:pop .3s forwards!important}
+@keyframes pop{to{transform:scale(2);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{background:#ffffff1a;border:1px solid #ff8fb7;color:#fff;padding:10px 16px;border-radius:30px;cursor:pointer;font-size:.9rem;transition:.2s}
+.chip:hover,.chip.seen{background:var(--pink)}
+#answer{min-height:90px;font-size:1.05rem;color:var(--glow)}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.tile{aspect-ratio:1;perspective:600px;cursor:pointer}
+.tile div{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:.5s}
+.tile.flip div,.tile.done div{transform:rotateY(180deg)}
+.tile span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:14px;backface-visibility:hidden;font-size:2rem}
+.tile .f{background:linear-gradient(135deg,#ff4d8d,#8b1d5c)}
+.tile .b{background:#fff;transform:rotateY(180deg)}
+.tile.done .b{background:#ffd1e3;box-shadow:0 0 18px var(--pink)}
+#letter{display:none;text-align:left;font-size:1.05rem}
+#qbox{min-height:260px;position:relative}
+#yes{font-size:1.2rem;transition:transform .3s}
+#no{transition:left .25s,top .25s}
+#after{display:none}
+select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;margin:6px 0;font-size:1rem}
+select option{color:#000}
+textarea{height:90px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:50}
+#certificate{display:none}
+@media print{
+ body{background:#fff!important}
+ body>*:not(#certificate){display:none!important}
+ #certificate{display:block!important;color:#2a0a1f;text-align:center;padding:50px;border:6px double #ff4d8d;margin:20px;font-family:'Poppins',sans-serif}
+ #certificate h1{color:#d6336c;text-shadow:none;font-size:3rem}
+ #certificate p{font-size:1.1rem}
+ #certificate .big{font-size:1.5rem;font-weight:600;margin:16px 0}
+}
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+
+<div id="app">
+ <div id="progress"><span></span><span></span><span></span><span></span><span></span></div>
+
+ <!-- STAGE 1 -->
+ <section class="stage active">
+  <h1>Hey Rebecca 💌</h1>
+  <div class="card"><div id="typed"></div></div>
+  <button class="btn" id="start" style="display:none">Begin the journey ✨</button>
+ </section>
+
+ <!-- STAGE 2 -->
+ <section class="stage">
+  <h2>Stage 2: Catch the Hearts 💘</h2>
+  <p>Catch 10 hearts before time runs out. Tap them!</p>
+  <div class="hud"><span>❤️ <b id="score">0</b>/10</span><span>⏳ <b id="time">25</b>s</span></div>
+  <div id="arena"></div>
+  <button class="btn" id="play">Start game</button>
+  <button class="btn" id="next2" style="display:none">Next stage →</button>
+ </section>
+
+ <!-- STAGE 3 -->
+ <section class="stage">
+  <h2>Stage 3: Ask About Katlego 🙋🏾‍♂️</h2>
+  <p>Curious about me? Tap any question (open at least 3).</p>
+  <div class="chips" id="chips"></div>
+  <div class="card"><div id="answer">Pick a question above… 👆</div></div>
+  <button class="btn" id="next3" disabled>Next stage →</button>
+ </section>
+
+ <!-- STAGE 4 -->
+ <section class="stage">
+  <h2>Stage 4: Match the Hearts 🧩</h2>
+  <p>Match all pairs to unlock something special.</p>
+  <div id="grid"></div>
+  <div class="card" id="letter"></div>
+  <button class="btn" id="next4" style="display:none">Final stage →</button>
+ </section>
+
+ <!-- STAGE 5 -->
+ <section class="stage">
+  <div id="qbox">
+   <h1 id="bigq">Rebecca, will you be my girlfriend? 💍</h1>
+   <p id="qsub">Choose wisely… 😏</p>
+   <button class="btn" id="yes">YES 💖</button>
+   <button class="btn ghost" id="no">No 💔</button>
+  </div>
+  <div id="after">
+   <h2>She said YES! 🎉</h2>
+   <p>Now make it official, Rebecca:</p>
+   <div class="card">
+    <label>Pick our next date nextime we meet💕</label>
+    <select id="date">
+     <option>Candlelight dinner 🕯️</option>
+     <option>Movie night with snacks 🎬</option>
+     <option>Sunset picnic 🌅</option>
+     <option>regular hangout while sipping wine </option>
+
+    </select>
+    <label>Your message to Katlego 💌</label>
+    <textarea id="msg" placeholder="Write something sweet…"></textarea>
+    <button class="btn" id="print">🖨️ Save as PDF</button>
+    <button class="btn" id="wa">📲 Send to Katlego on WhatsApp</button>
+    <p style="font-size:.85rem">Tip: tap "Save as PDF", choose <b>Save as PDF</b> as the printer, then send me the file 💖</p>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- PRINTABLE CERTIFICATE -->
+<div id="certificate">
+ <h1>Official Yes 💖</h1>
+ <p>This certifies that</p>
+ <p class="big" id="c-name">REBECCA</p>
+ <p>said <b>YES</b> to being the girlfriend of</p>
+ <p class="big" id="c-him">KATLEGO</p>
+ <p>Date: <span id="c-date"></span></p>
+ <p>Our first date: <b id="c-first"></b></p>
+ <p style="margin-top:20px"><i>Her message:</i></p>
+ <p id="c-msg"></p>
+ <p style="margin-top:30px">Send this PDF to Katlego: <span id="c-contact"></span></p>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+/* ===== EDIT THESE ===== */
+const CONFIG = {
+  her: "REBECCA",
+  him: "KATLEGO",
+  whatsapp: "27694682299",      // no + and no leading 0
+  email: "katlegoneolebo@gmail.com",
+  intro: [
+    "Rebecca… I built this just for you. 💖",
+    "Every stage is a little piece of how I feel.",
+    "Ready to see where it leads?"
+  ],
+  about: [
+    {q:"Who is Katlego?", a:"A kind, ambitious guy  who believes in dreams, loyalty and making the people he loves smile."},
+    {q:"What does he do?", a:"He's an IT graduate working as a software and AI developer. He builds things, and this game is one of them. 😄"},
+    {q:"What does he like about me?", a:"Your smile, your energy and the way you make ordinary days feel special."},
+    {q:"What are his dreams?", a:"To build something great, grow with the right person and make you proud."},
+    {q:"What will he promise?", a:"Respect, honesty, laughter and effort every single day."}
+  ],
+  letter: "Rebecca, from the moment I met you, my days got brighter. You make me want to be better, to build more and to love harder. I'm not perfect, but I'm sincere. I would be honoured to call you mine, to hold your hand through the good days and the tough ones. So here's my heart… I hope you take it. 💖 — Katlego"
+};
+/* ====================== */
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let stage=0;
+function go(n){
+  stage=n;
+  $$('.stage').forEach((s,i)=>s.classList.toggle('active',i===n));
+  $$('#progress span').forEach((s,i)=>s.classList.toggle('on',i<=n));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+go(0);
+
+/* floating hearts background */
+const em=['💖','💗','💕','❤️','🌹','✨'];
+for(let i=0;i<22;i++){
+  const d=document.createElement('div');d.className='float';
+  d.textContent=em[i%em.length];
+  d.style.left=Math.random()*100+'%';
+  d.style.fontSize=(16+Math.random()*26)+'px';
+  d.style.animationDuration=(8+Math.random()*10)+'s';
+  d.style.animationDelay=(-Math.random()*14)+'s';
+  $('#bg').appendChild(d);
+}
+
+/* STAGE 1: typewriter */
+(function(){
+  const full=CONFIG.intro.join('\n');let i=0;const el=$('#typed');
+  el.style.whiteSpace='pre-line';
+  const t=setInterval(()=>{
+    el.innerHTML=full.slice(0,++i).replace(/</g,'&lt;')+'<span class="cursor">&nbsp;</span>';
+    if(i>=full.length){clearInterval(t);$('#start').style.display='inline-block';}
+  },45);
+})();
+$('#start').onclick=()=>go(1);
+
+/* STAGE 2: catch hearts */
+let score=0,time=25,timer,spawner,running=false;
+$('#play').onclick=()=>{
+  score=0;time=25;running=true;
+  $('#score').textContent=0;$('#time').textContent=25;
+  $('#arena').innerHTML='';$('#play').style.display='none';$('#next2').style.display='none';
+  spawner=setInterval(spawn,550);
+  timer=setInterval(()=>{
+    $('#time').textContent=--time;
+    if(time<=0)end(false);
+  },1000);
+};
+function spawn(){
+  const h=document.createElement('div');
+  h.className='fall';
+  h.textContent=['💖','💘','💝','❤️','💗'][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*88+'%';
+  h.style.animationDuration=(2.2+Math.random()*1.8)+'s';
+  const hit=e=>{
+    e.preventDefault();
+    if(!running||h.dataset.c)return;
+    h.dataset.c=1;h.classList.add('pop');
+    $('#score').textContent=++score;
+    if(score>=10)end(true);
+  };
+  h.addEventListener('pointerdown',hit);
+  h.addEventListener('animationend',()=>h.remove());
+  $('#arena').appendChild(h);
+}
+function end(win){
+  running=false;clearInterval(timer);clearInterval(spawner);
+  $('#arena').innerHTML='<p style="padding:150px 10px;font-size:1.3rem">'+
+    (win?'You caught my heart! 💘':'So close! Try again 😘')+'</p>';
+  if(win)$('#next2').style.display='inline-block';
+  else{$('#play').textContent='Try again';$('#play').style.display='inline-block';}
+}
+$('#next2').onclick=()=>go(2);
+
+/* STAGE 3: ask about Katlego */
+let seen=new Set();
+CONFIG.about.forEach((x,i)=>{
+  const c=document.createElement('button');c.className='chip';c.textContent=x.q;
+  c.onclick=()=>{
+    c.classList.add('seen');seen.add(i);
+    $('#answer').textContent=x.a;
+    if(seen.size>=3)$('#next3').disabled=false;
+  };
+  $('#chips').appendChild(c);
+});
+$('#next3').onclick=()=>go(3);
+
+/* STAGE 4: memory match */
+(function(){
+  const icons=['💖','🌹','💍','🧸','🌙','🎶'];
+  const deck=[...icons,...icons].sort(()=>Math.random()-.5);
+  let first=null,lock=false,matched=0;
+  deck.forEach(ic=>{
+    const t=document.createElement('div');t.className='tile';
+    t.innerHTML='<div><span class="f">❓</span><span class="b">'+ic+'</span></div>';
+    t.onclick=()=>{
+      if(lock||t.classList.contains('flip')||t.classList.contains('done'))return;
+      t.classList.add('flip');
+      if(!first){first=t;return;}
+      lock=true;
+      if(first.innerHTML===t.innerHTML){
+        first.classList.add('done');t.classList.add('done');
+        first=null;lock=false;
+        if(++matched===icons.length){
+          $('#letter').textContent=CONFIG.letter;
+          $('#letter').style.display='block';
+          $('#next4').style.display='inline-block';
+        }
+      }else{
+        setTimeout(()=>{first.classList.remove('flip');t.classList.remove('flip');first=null;lock=false;},800);
+      }
+    };
+    $('#grid').appendChild(t);
+  });
+})();
+$('#next4').onclick=()=>go(4);
+
+/* STAGE 5: runaway NO */
+const no=$('#no'),yes=$('#yes');
+const lines=["Nice try 😏","Are you sure? 🥺","Wrong button, babe 😂","Think about it… 💭",
+ "He wrote a whole game for you! 😭","The button is shy now 🙈","Just press YES 💖","Okay, it's impossible 😎"];
+let tries=0;
+function dodge(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  tries++;
+  no.style.position='fixed';
+  const w=no.offsetWidth,h=no.offsetHeight;
+  no.style.left=Math.random()*(innerWidth-w-20)+10+'px';
+  no.style.top=Math.random()*(innerHeight-h-20)+10+'px';
+  $('#qsub').textContent=lines[tries%lines.length];
+  yes.style.transform='scale('+Math.min(1+tries*.1,2)+')';
+}
+['pointerenter','pointerdown','touchstart','click','focus'].forEach(ev=>no.addEventListener(ev,dodge,{passive:false}));
+
+yes.onclick=()=>{
+  $('#qbox').style.display='none';
+  $('#after').style.display='block';
+  no.style.display='none';
+  boom();
+};
+
+/* certificate + print */
+function fill(){
+  $('#c-name').textContent=CONFIG.her;
+  $('#c-him').textContent=CONFIG.him;
+  $('#c-date').textContent=new Date().toLocaleDateString('en-ZA',{dateStyle:'long'});
+  $('#c-first').textContent=$('#date').value;
+  $('#c-msg').textContent=$('#msg').value||'(She said yes with her heart 💖)';
+  $('#c-contact').textContent='WhatsApp 0'+CONFIG.whatsapp.slice(2)+' | '+CONFIG.email;
+}
+$('#print').onclick=()=>{fill();setTimeout(()=>window.print(),200);};
+$('#wa').onclick=()=>{
+  const t=encodeURIComponent('She said YES! 💖 '+CONFIG.her+' here. First date: '+$('#date').value+'. '+$('#msg').value);
+  window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+t,'_blank');
+};
+
+/* confetti */
+function boom(){
+  const c=$('#confetti'),x=c.getContext('2d');
+  c.width=innerWidth;c.height=innerHeight;
+  const P=[...Array(160)].map(()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,
+    r:4+Math.random()*6,v:2+Math.random()*4,h:Math.random()*360,s:Math.random()*2-1}));
+  let f=0;
+  (function loop(){
+    x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.y+=p.v;p.x+=p.s;x.fillStyle='hsl('+p.h+',90%,65%)';
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();});
+    if(++f<400)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+</script>
+</body>
+</html>
